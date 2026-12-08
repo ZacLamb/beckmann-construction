@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { REGIONS, TOWNS } from '../data/towns';
+import ServiceAreaMap from '../components/ServiceAreaMap';
 
 export default function LocationsIndex() {
   return (
@@ -23,6 +24,7 @@ export default function LocationsIndex() {
 
       <section className="section">
         <div className="container">
+          <ServiceAreaMap />
           {REGIONS.map(region => {
             const regionTowns = TOWNS.filter(t => t.region === region.id);
             return (

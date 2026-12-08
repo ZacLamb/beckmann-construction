@@ -4,6 +4,7 @@ import { getTown, getNearbyTowns } from '../data/towns';
 import { SERVICES } from '../data/services';
 import { imgUrl } from '../data/photos';
 import LatestPosts from '../components/LatestPosts';
+import ServiceAreaMap from '../components/ServiceAreaMap';
 
 export default function TownPage() {
   const { slug } = useParams();
@@ -178,6 +179,12 @@ export default function TownPage() {
           </div>
         </aside>
       </div>
+      <section className="section">
+        <div className="container">
+          <h2 style={{ marginBottom: 20 }}>{town.name} and nearby towns we serve</h2>
+          <ServiceAreaMap focus={town.slug} height={380} />
+        </div>
+      </section>
       <LatestPosts town={town.slug} title={`Latest from ${town.name}`} moreHref={`/blog/town/${town.slug}`} />
     </main>
   );

@@ -24,6 +24,7 @@ export const REGIONS = [
 export const TOWNS = [
   {
     slug: 'boston-ma',
+    lat: 42.3601, lng: -71.0589,
     name: 'Boston', state: 'MA',
     region: 'greater-boston',
     nearby: ['newton-ma','needham-ma','everett-ma','quincy-ma'],
@@ -34,6 +35,7 @@ export const TOWNS = [
   },
   {
     slug: 'newton-ma',
+    lat: 42.337, lng: -71.2092,
     name: 'Newton', state: 'MA',
     region: 'greater-boston',
     nearby: ['boston-ma','needham-ma','weston-ma','lexington-ma'],
@@ -44,6 +46,7 @@ export const TOWNS = [
   },
   {
     slug: 'needham-ma',
+    lat: 42.2809, lng: -71.2378,
     name: 'Needham', state: 'MA',
     region: 'greater-boston',
     nearby: ['newton-ma','weston-ma','boston-ma','quincy-ma'],
@@ -54,6 +57,7 @@ export const TOWNS = [
   },
   {
     slug: 'weston-ma',
+    lat: 42.3668, lng: -71.3031,
     name: 'Weston', state: 'MA',
     region: 'greater-boston',
     nearby: ['newton-ma','needham-ma','lexington-ma','boston-ma'],
@@ -64,6 +68,7 @@ export const TOWNS = [
   },
   {
     slug: 'lexington-ma',
+    lat: 42.4473, lng: -71.2245,
     name: 'Lexington', state: 'MA',
     region: 'greater-boston',
     nearby: ['newton-ma','weston-ma','needham-ma','boston-ma'],
@@ -74,6 +79,7 @@ export const TOWNS = [
   },
   {
     slug: 'everett-ma',
+    lat: 42.4084, lng: -71.0537,
     name: 'Everett', state: 'MA',
     region: 'greater-boston',
     nearby: ['boston-ma','newton-ma','quincy-ma','everett-ma'],
@@ -84,6 +90,7 @@ export const TOWNS = [
   },
   {
     slug: 'quincy-ma',
+    lat: 42.2529, lng: -71.0023,
     name: 'Quincy', state: 'MA',
     region: 'greater-boston',
     nearby: ['boston-ma','milton-ma','newton-ma','needham-ma'],
@@ -94,6 +101,7 @@ export const TOWNS = [
   },
   {
     slug: 'milton-ma',
+    lat: 42.2496, lng: -71.0662,
     name: 'Milton', state: 'MA',
     region: 'greater-boston',
     nearby: ['boston-ma','quincy-ma','newton-ma','needham-ma'],
@@ -104,6 +112,7 @@ export const TOWNS = [
   },
   {
     slug: 'salem-ma',
+    lat: 42.5195, lng: -70.8967,
     name: 'Salem', state: 'MA',
     region: 'north-shore',
     nearby: ['beverly-ma','marblehead-ma','gloucester-ma','peabody-ma'],
@@ -114,6 +123,7 @@ export const TOWNS = [
   },
   {
     slug: 'gloucester-ma',
+    lat: 42.6159, lng: -70.662,
     name: 'Gloucester', state: 'MA',
     region: 'north-shore',
     nearby: ['beverly-ma','salem-ma','marblehead-ma','peabody-ma'],
@@ -124,6 +134,7 @@ export const TOWNS = [
   },
   {
     slug: 'marblehead-ma',
+    lat: 42.5001, lng: -70.8578,
     name: 'Marblehead', state: 'MA',
     region: 'north-shore',
     nearby: ['salem-ma','beverly-ma','swampscott-ma','lynn-ma'],
@@ -134,6 +145,7 @@ export const TOWNS = [
   },
   {
     slug: 'beverly-ma',
+    lat: 42.5584, lng: -70.88,
     name: 'Beverly', state: 'MA',
     region: 'north-shore',
     nearby: ['salem-ma','gloucester-ma','marblehead-ma','peabody-ma'],
@@ -144,6 +156,7 @@ export const TOWNS = [
   },
   {
     slug: 'peabody-ma',
+    lat: 42.5279, lng: -70.9287,
     name: 'Peabody', state: 'MA',
     region: 'north-shore',
     nearby: ['beverly-ma','salem-ma','lynn-ma','marblehead-ma'],
@@ -154,6 +167,7 @@ export const TOWNS = [
   },
   {
     slug: 'lynn-ma',
+    lat: 42.4668, lng: -70.9495,
     name: 'Lynn', state: 'MA',
     region: 'north-shore',
     nearby: ['beverly-ma','peabody-ma','swampscott-ma','marblehead-ma'],
@@ -164,6 +178,7 @@ export const TOWNS = [
   },
   {
     slug: 'swampscott-ma',
+    lat: 42.4709, lng: -70.9176,
     name: 'Swampscott', state: 'MA',
     region: 'north-shore',
     nearby: ['lynn-ma','marblehead-ma','beverly-ma','peabody-ma'],
@@ -174,6 +189,7 @@ export const TOWNS = [
   },
   {
     slug: 'salem-nh',
+    lat: 42.7884, lng: -71.2009,
     name: 'Salem', state: 'NH',
     region: 'southern-nh',
     nearby: ['nashua-nh','portsmouth-nh','boston-ma','newton-ma'],
@@ -184,6 +200,7 @@ export const TOWNS = [
   },
   {
     slug: 'nashua-nh',
+    lat: 42.7654, lng: -71.4676,
     name: 'Nashua', state: 'NH',
     region: 'southern-nh',
     nearby: ['salem-nh','portsmouth-nh','boston-ma','newton-ma'],
@@ -194,6 +211,7 @@ export const TOWNS = [
   },
   {
     slug: 'portsmouth-nh',
+    lat: 43.0718, lng: -70.7626,
     name: 'Portsmouth', state: 'NH',
     region: 'southern-nh',
     nearby: ['salem-nh','nashua-nh','kittery-me','york-me'],
@@ -204,6 +222,7 @@ export const TOWNS = [
   },
   {
     slug: 'york-me',
+    lat: 43.1617, lng: -70.6484,
     name: 'York', state: 'ME',
     region: 'southern-maine',
     nearby: ['kittery-me','portsmouth-nh','salem-nh','nashua-nh'],
@@ -214,6 +233,7 @@ export const TOWNS = [
   },
   {
     slug: 'kittery-me',
+    lat: 43.0882, lng: -70.7364,
     name: 'Kittery', state: 'ME',
     region: 'southern-maine',
     nearby: ['york-me','portsmouth-nh','salem-nh','nashua-nh'],

@@ -590,3 +590,21 @@ h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
 .blog-post__cta .btn + .btn { margin-top: 0; }
 .blog-ssr-links { margin: 48px 0 32px; font-size: 0.82rem; color: var(--muted); line-height: 1.9; }
 .blog-ssr-links a { color: var(--muted); }
+
+/* ---------- Service area map ---------- */
+.area-map { margin: 0 0 48px; }
+.area-map__canvas { width: 100%; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: #1b1a18; position: relative; z-index: 0; }
+/* Darken OpenStreetMap tiles to match the site */
+.area-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4); }
+.area-map .leaflet-container { background: #1b1a18; font-family: 'Barlow', sans-serif; }
+.area-map .leaflet-control-attribution { background: rgba(11,10,8,0.75); color: var(--muted); }
+.area-map .leaflet-control-attribution a { color: var(--muted); }
+.area-map .leaflet-bar a { background: var(--bg2); color: var(--text); border-color: var(--border); }
+.area-map .leaflet-bar a:hover { background: #1f1d1a; color: var(--gold); }
+.area-map .leaflet-interactive { cursor: pointer; }
+.map-tip { background: var(--bg2); color: var(--text); border: 1px solid var(--gold); border-radius: 3px; font-weight: 600; box-shadow: none; }
+.map-tip::before { border-top-color: var(--gold) !important; }
+.area-map__legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 0.88rem; color: var(--muted); align-items: center; }
+.area-map__legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; border: 1px solid #0b0a08; }
+.area-map__hint { margin-left: auto; font-style: italic; }
+.area-map__fallback { padding: 24px; color: var(--muted); }
