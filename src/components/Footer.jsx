@@ -191,6 +191,7 @@ export default function Footer() {
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/gallery">Project Gallery</Link></li>
               <li><Link to="/locations">Service Areas</Link></li>
+              <li><Link to="/blog">Blog</Link></li>
               <li><a href="/#contact" onClick={handleContactClick}>Get a Quote</a></li>
             </ul>
           </div>

@@ -10,6 +10,8 @@ import LocationsIndex from './pages/LocationsIndex';
 import TownPage from './pages/TownPage';
 import GalleryPage from './pages/GalleryPage';
 import NotFound from './pages/NotFound';
+import BlogIndex from './pages/BlogIndex';
+import BlogPost from './pages/BlogPost';
 
 const ROUTE_META = {
   '/': {
@@ -81,6 +83,11 @@ function MetaUpdater() {
       meta = SERVICE_META[slug];
     }
 
+    if (!meta && path.startsWith('/blog')) {
+      // Blog pages set their own title and description
+      return;
+    }
+
     if (!meta && path.startsWith('/locations/')) {
       // Town pages set their own title via useEffect in TownPage
       return;
@@ -114,6 +121,10 @@ export default function App() {
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/locations" element={<LocationsIndex />} />
         <Route path="/locations/:slug" element={<TownPage />} />
+        <Route path="/blog" element={<BlogIndex mode="all" />} />
+        <Route path="/blog/town/:slug" element={<BlogIndex mode="town" />} />
+        <Route path="/blog/service/:slug" element={<BlogIndex mode="service" />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

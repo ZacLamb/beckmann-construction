@@ -10,6 +10,9 @@ export default function VideoGrid({ videos }) {
             muted
             playsInline
             preload="none"
+            loading="lazy"
+            width="720"
+            height="1280"
           />
           {v.caption && <figcaption>{v.caption}</figcaption>}
         </figure>

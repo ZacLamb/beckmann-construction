@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getTown, getNearbyTowns } from '../data/towns';
 import { SERVICES } from '../data/services';
 import { imgUrl } from '../data/photos';
+import LatestPosts from '../components/LatestPosts';
 
 export default function TownPage() {
   const { slug } = useParams();
@@ -177,6 +178,7 @@ export default function TownPage() {
           </div>
         </aside>
       </div>
+      <LatestPosts town={town.slug} title={`Latest from ${town.name}`} moreHref={`/blog/town/${town.slug}`} />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { SERVICES } from '../data/services';
 import { PHOTOS, imgUrl, SERVICE_CATEGORY_MAP, VIDEOS } from '../data/photos';
 import VideoGrid from '../components/VideoGrid';
+import LatestPosts from '../components/LatestPosts';
 
 function ServiceBanner({ service }) {
   // Audit fix: reset active slide + stop timer on every service change
@@ -250,6 +251,9 @@ export default function ServicePage() {
           </div>
         </aside>
       </div>
+      {!service.pending && (
+        <LatestPosts service={service.slug} title={`${service.title} articles`} moreHref={`/blog/service/${service.slug}`} />
+      )}
     </main>
   );
 }

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Blog Admin | Beckmann Construction</title>
+<style>
+  :root { --bg:#0b0a08; --bg2:#131210; --text:#f2efe9; --muted:#9a9590; --border:#2a2724; --gold:#c9942a; --red:#d9534f; --green:#4caf50; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+  .muted { color: var(--muted); } a { color: var(--gold); }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input, select, button { font: inherit; color: var(--text); background: #1b1916; border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; }
+  button { cursor: pointer; } button.primary { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+  button:disabled { opacity: .5; cursor: default; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pill { padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border); font-size: .85rem; }
+  .ok { color: var(--green); } .bad { color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  #msg { margin-top: 10px; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blog Admin</h1>
+  <p class="muted">Beckmann Construction · generate, review and manage local SEO articles.</p>
+
+  <section class="card" id="login">
+    <label for="token">Admin token</label>
+    <div class="row" style="margin-top:6px">
+      <input id="token" type="password" autocomplete="current-password" style="flex:1;min-width:240px" />
+      <button class="primary" id="save">Sign in</button>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <div class="pills" id="status"></div>
+      <h2 style="margin-top:16px">Generate an article now</h2>
+      <div class="row">
+        <select id="town"><option value="">Town: next in rotation</option></select>
+        <select id="service"><option value="">Service: next in rotation</option></select>
+        <button class="primary" id="gen">Generate</button>
+      </div>
+      <p id="msg" class="muted" role="status"></p>
+    </section>
+
+    <h2>Articles</h2>
+    <div class="card table-wrap"><table>
+      <thead><tr><th>Title</th><th>Town / service</th><th>Status</th><th>Date</th><th></th></tr></thead>
+      <tbody id="posts"></tbody>
+    </table></div>
+
+    <h2>Recent runs</h2>
+    <div class="card table-wrap"><table>
+      <thead><tr><th>Started</th><th>Trigger</th><th>Town / service</th><th>Result</th></tr></thead>
+      <tbody id="runs"></tbody>
+    </table></div>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const store = { get: () => { try { return localStorage.getItem('bk_admin') || ''; } catch { return ''; } },
+                  set: v => { try { localStorage.setItem('bk_admin', v); } catch {} } };
+  let token = store.get();
+  const text = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+  const when = d => d ? new Date(d).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+
+  async function api(path, opts = {}) {
+    const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+    if (r.status === 401) { $('app').hidden = true; $('login').hidden = false; throw new Error('Wrong token'); }
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || r.statusText);
+    return body;
+  }
+
+  let filled = false; let poll;
+  async function load() {
+    const s = await api('/api/admin/blog/status');
+    $('login').hidden = true; $('app').hidden = false;
+    const pill = (label, good) => `<span class="pill ${good ? 'ok' : 'bad'}">${text(label)}</span>`;
+    $('status').innerHTML = [
+      pill('Schedule: ' + (s.plan === 'growth' ? 'Growth, Mon–Fri' : s.plan === 'starter' ? 'Starter, Mon/Wed/Fri' : 'off'), s.plan !== 'off'),
+      pill('Claude API key ' + (s.hasKey ? 'set' : 'missing'), s.hasKey),
+      pill('Database ' + (s.hasDb ? 'connected' : 'missing'), s.hasDb),
+      `<span class="pill">Model: ${text(s.model)}</span>`,
+      `<span class="pill">New articles: ${s.review ? 'saved as drafts' : 'published right away'}</span>`,
+      s.running ? '<span class="pill ok">Generating…</span>' : '',
+    ].join('');
+    if (!filled) {
+      $('town').insertAdjacentHTML('beforeend', s.towns.map(t => `<option value="${t.slug}">${text(t.name)}</option>`).join(''));
+      $('service').insertAdjacentHTML('beforeend', s.services.map(x => `<option value="${x.slug}">${text(x.title)}</option>`).join(''));
+      filled = true;
+    }
+    $('gen').disabled = s.running || !s.hasKey || !s.hasDb;
+    $('posts').innerHTML = s.posts.length ? s.posts.map(p => `<tr>
+      <td><a href="/blog/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">${text(p.title)}</a><div class="muted">${p.word_count || ''} words</div></td>
+      <td>${text(p.town_slug)}<div class="muted">${text(p.service_slug)}</div></td>
+      <td>${p.status === 'published' ? '<span class="ok">Published</span>' : '<span class="muted">Draft</span>'}</td>
+      <td>${when(p.published_at)}</td>
+      <td class="row">
+        <button data-act="${p.status === 'published' ? 'draft' : 'published'}" data-slug="${text(p.slug)}">${p.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+        <button data-act="delete" data-slug="${text(p.slug)}">Delete</button>
+      </td></tr>`).join('') : '<tr><td colspan="5" class="muted">No articles yet.</td></tr>';
+    $('runs').innerHTML = s.runs.map(r => `<tr><td>${when(r.started_at)}</td><td>${text(r.trigger)}</td>
+      <td>${text(r.town_slug)}<div class="muted">${text(r.service_slug)}</div></td>
+      <td>${r.status === 'success' ? `<span class="ok">Published</span> ${text(r.post_slug)}` : r.status === 'running' ? 'Running…' : `<span class="bad">Failed</span> ${text(r.error)}`}
+      ${r.status === 'success' && r.error ? `<div class="muted">${text(r.error)}</div>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No runs yet.</td></tr>';
+    clearTimeout(poll);
+    if (s.running) poll = setTimeout(() => load().catch(() => {}), 8000);
+  }
+
+  $('save').onclick = () => { token = $('token').value.trim(); store.set(token); load().catch(e => alertMsg(e.message)); };
+  $('token').addEventListener('keydown', e => { if (e.key === 'Enter') $('save').click(); });
+  function alertMsg(m) { $('msg').textContent = m; }
+
+  $('gen').onclick = async () => {
+    $('gen').disabled = true;
+    try {
+      const r = await api('/api/admin/blog/generate', { method: 'POST', body: JSON.stringify({ town: $('town').value, service: $('service').value }) });
+      alertMsg(r.message);
+      setTimeout(() => load().catch(() => {}), 1500);
+    } catch (e) { alertMsg(e.message); $('gen').disabled = false; }
+  };
+
+  $('posts').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const slug = b.dataset.slug; const act = b.dataset.act;
+    if (act === 'delete' && !confirm('Delete this article permanently?')) return;
+    try {
+      if (act === 'delete') await api('/api/admin/blog/posts/' + encodeURIComponent(slug), { method: 'DELETE' });
+      else await api('/api/admin/blog/posts/' + encodeURIComponent(slug) + '/status', { method: 'POST', body: JSON.stringify({ status: act }) });
+      await load();
+    } catch (err) { alertMsg(err.message); }
+  });
+
+  if (token) load().catch(() => {});
+</script>
+</body>
+</html>

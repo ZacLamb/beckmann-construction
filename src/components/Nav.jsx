@@ -84,6 +84,7 @@ export default function Nav() {
           </li>
           <li><NavLink to="/gallery">Gallery</NavLink></li>
           <li><NavLink to="/locations">Locations</NavLink></li>
+          <li><NavLink to="/blog">Blog</NavLink></li>
         </ul>
 
         <button className="btn btn--gold btn--sm nav__quote" onClick={handleQuote}
@@ -115,6 +116,7 @@ export default function Nav() {
         ))}
         <Link to="/gallery" onClick={() => setMenuOpen(false)}>Gallery</Link>
         <Link to="/locations" onClick={() => setMenuOpen(false)}>Locations</Link>
+        <Link to="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
         <button onClick={handleQuote} style={{ background: 'var(--gold)', color: '#0b0a08', borderRadius: 4, marginTop: 8, fontWeight: 700 }}>
           Get a Quote
         </button>
