@@ -60,7 +60,7 @@ export const TOWNS = [
     headline: 'Excavation & Site Work in Weston, MA',
     intro: 'Beckmann Construction serves Weston, MA with excavation, test-pit services, foundation work and site preparation. We work on residential projects throughout Weston, handling tight-access lots and ledge conditions.',
     highlight: 'Test-pit reviews and foundation excavation on Weston\'s residential lots.',
-    photoId: 'p014',
+    photoId: 'n-exc3',
   },
   {
     slug: 'lexington-ma',

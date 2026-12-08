@@ -523,3 +523,9 @@ h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
 .mb-16 { margin-bottom: 16px; }
 .mb-24 { margin-bottom: 24px; }
 .mb-32 { margin-bottom: 32px; }
+
+/* Job site videos */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.video-grid__item { margin: 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.video-grid__item video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+.video-grid__item figcaption { padding: 10px 12px; font-size: 0.85rem; color: var(--muted); }

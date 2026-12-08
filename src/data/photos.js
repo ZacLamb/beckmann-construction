@@ -3,6 +3,15 @@ const CLOUD = 'dfb57bedo';
 
 // Build Cloudinary URL with transformations
 export function imgUrl(publicId, preset = 'card') {
+  // Accept photo ids (e.g. 'p014', 'n-demo1') as well as raw public ids
+  const byId = typeof PHOTOS !== 'undefined' && PHOTOS.find(p => p.id === publicId);
+  if (byId) publicId = byId.pid;
+  // Locally hosted photos (public/photos/<id>-800.webp and -1600.webp)
+  if (publicId && publicId.startsWith('local:')) {
+    const name = publicId.slice(6);
+    const size = preset === 'hero' || preset === 'full' ? 1600 : 800;
+    return `/photos/${name}-${size}.webp`;
+  }
   const presets = {
     thumb: 'w_400,h_300,c_fill,f_auto,q_auto',
     card:  'w_800,h_600,c_fill,f_auto,q_auto',
@@ -104,6 +113,7 @@ const RAW_URLS = [
 export const CATEGORIES = [
   { id: 'foundation-work',          label: 'Foundation Work',           service: 'foundations' },
   { id: 'foundation-excavation',    label: 'Foundation & Excavation',   service: 'excavation' },
+  { id: 'test-pit',                 label: 'Test Pits',                 service: 'excavation' },
   { id: 'basement-lowering',        label: 'Basement Lowering',         service: 'excavation' },
   { id: 'slab-work',                label: 'Slab Work',                 service: 'foundations' },
   { id: 'footing-prep',             label: 'Footing Prep & Pour',       service: 'foundations' },
@@ -128,6 +138,50 @@ export const CATEGORIES = [
 
 // All photos with metadata
 export const PHOTOS = [
+  // ---- Dec 2026 job photos (hosted locally in /public/photos) ----
+  // House Demolition (service: demolition)
+  { id: 'n-demo1', pid: 'local:bk-c1be4108', cat: 'house-demolition', alt: 'Excavator demolishing a two-story house', caption: 'Tracked excavator taking down a two-story home for a new build.' },
+  { id: 'n-demo2', pid: 'local:bk-c4a66cb6', cat: 'house-demolition', alt: 'Mini excavator pulling down a wood-frame building', caption: 'Compact excavator pulling down a wood-frame structure.' },
+  { id: 'n-demo3', pid: 'local:bk-18d1bc88', cat: 'house-demolition', alt: 'Demolition debris seen from the excavator cab', caption: 'Operator view mid-demolition, roof and walls coming down.' },
+  { id: 'n-demo4', pid: 'local:bk-f8b51558', cat: 'house-demolition', alt: 'Garage half demolished beside an excavator bucket', caption: 'Garage teardown, sorted straight into the dumpster.' },
+  { id: 'n-demo5', pid: 'local:bk-03239670', cat: 'house-demolition', alt: 'Demolished garage debris pile and roll-off container', caption: 'Debris pile staged for the roll-off on a residential lot.' },
+  { id: 'n-demo6', pid: 'local:bk-043ea73c', cat: 'house-demolition', alt: 'Mini excavator and dumpster before a garage demolition', caption: 'Equipment and dumpster in place the morning of demolition.' },
+  { id: 'n-demo7', pid: 'local:bk-13dff5ee', cat: 'house-demolition', alt: 'Old white barn-style garage before demolition', caption: 'Before: the old garage, ready to come down.' },
+  { id: 'n-demo8', pid: 'local:bk-231e5043', cat: 'house-demolition', alt: 'Cleared lot after a garage demolition', caption: 'After: structure gone and the lot cleared.' },
+  { id: 'n-demo9', pid: 'local:bk-6270ba67', cat: 'house-demolition', alt: 'Excavator working through house demolition debris', caption: 'Working through demolition debris with a grapple-equipped loader.' },
+  { id: 'n-demo10', pid: 'local:bk-fc99d1d7', cat: 'house-demolition', alt: 'Demolished home debris on a wooded lot', caption: 'Full house teardown on a wooded lot, cleanup underway.' },
+
+  // Drainage (service: drainage)
+  { id: 'n-drn1', pid: 'local:bk-a3b233e4', cat: 'drainage', alt: 'Worker raking drainage stone beside precast trench drain', caption: 'Drainage stone bed beside new precast trench drain sections.' },
+  { id: 'n-drn2', pid: 'local:bk-f350665b', cat: 'drainage', alt: 'Drainage excavation beside a sidewalk with crew member', caption: 'Excavating for a drainage structure along a sidewalk.' },
+  { id: 'n-drn3', pid: 'local:bk-d1fcda63', cat: 'drainage', alt: 'Precast trench drain set next to a stone-filled pit', caption: 'Precast trench drain set to grade next to the stone pit.' },
+  { id: 'n-drn4', pid: 'local:bk-0d9769da', cat: 'drainage', alt: 'New catch basin grate set in crushed stone', caption: 'New catch basin grate set in crushed stone.' },
+  { id: 'n-drn5', pid: 'local:bk-0b31e7c1', cat: 'drainage', alt: 'Two excavators at an oceanfront building', caption: 'Oceanfront drainage project with two excavators on a tight site.' },
+  { id: 'n-drn6', pid: 'local:bk-5023a4d1', cat: 'drainage', alt: 'Trench drain channel cut across a waterfront parking area', caption: 'Trench drain channel cut across a waterfront parking area.' },
+  { id: 'n-drn7', pid: 'local:bk-cb536632', cat: 'drainage', alt: 'Drain line and filter fabric along a coastal property', caption: 'Drain line and filter fabric along a coastal property.' },
+
+  // Foundation & Excavation (service: excavation)
+  { id: 'n-exc1', pid: 'local:bk-71191182', cat: 'foundation-excavation', alt: 'CAT 315 excavator spreading stone in a foundation hole', caption: 'CAT 315 spreading stone base in a new foundation hole, Weston MA.' },
+  { id: 'n-exc2', pid: 'local:bk-b7280988', cat: 'foundation-excavation', alt: 'Compacted stone foundation pad with painted layout lines', caption: 'Stone pad compacted and footing layout painted, ready for forms.' },
+  { id: 'n-exc3', pid: 'local:bk-649d9bb0', cat: 'foundation-excavation', alt: 'Skid steer and excavator at a foundation dig', caption: 'Skid steer and excavator on a new-home foundation dig, Weston MA.' },
+  { id: 'n-exc4', pid: 'local:bk-9af4c613', cat: 'foundation-excavation', alt: 'Excavator lifting a large boulder out of an excavation', caption: 'Pulling a boulder out of the cut during foundation excavation.' },
+  { id: 'n-pit1', pid: 'local:bk-7338ec8e', cat: 'test-pit', alt: 'Test pit dug in a wooded lot while the crew observes', caption: 'Deep test pit with the engineer in the hole, Weston MA.' },
+  { id: 'n-pit2', pid: 'local:bk-ef39aaa2', cat: 'test-pit', alt: 'Test pit excavation in a wooded lot from the cab', caption: 'Test pit dug on a wooded lot, viewed from the cab.' },
+
+  // Footing Prep & Pour (service: foundations)
+  { id: 'n-ftg1', pid: 'local:bk-93e22c62', cat: 'footing-prep', alt: 'Footing forms set on a stone base with crew', caption: 'Footing forms set on compacted stone, Weston MA.' },
+  { id: 'n-ftg2', pid: 'local:bk-846674b5', cat: 'footing-prep', alt: 'Poured concrete footings with equipment behind', caption: 'Poured footings stripped and ready for walls.' },
+  { id: 'n-ftg3', pid: 'local:bk-c6eb643e', cat: 'footing-prep', alt: 'Stepped concrete footing outline in an excavation', caption: 'Stepped footing layout after the pour.' },
+  { id: 'n-ftg4', pid: 'local:bk-4cf4a2fe', cat: 'footing-prep', alt: 'Footing outline along a hillside excavation', caption: 'Footings poured along a hillside cut.' },
+  { id: 'n-ftg5', pid: 'local:bk-ab0bb35f', cat: 'footing-prep', alt: 'Concrete footings with form boards stacked', caption: 'Footing perimeter with form boards stacked for reuse.' },
+  { id: 'n-ftg6', pid: 'local:bk-cfb6d066', cat: 'footing-prep', alt: 'Footing corner against a steep excavated bank', caption: 'Footing corner set tight against a steep bank.' },
+
+  // Site Preparation / Clearing (service: site-preparation)
+  { id: 'n-site1', pid: 'local:bk-52aff91a', cat: 'site-prep', alt: 'Two excavators and a grapple loader clearing a lot', caption: 'Lot clearing with two excavators and a grapple-equipped loader.' },
+  { id: 'n-site2', pid: 'local:bk-19754ef5', cat: 'site-prep', alt: 'Excavator stripping topsoil and roots on a lot', caption: 'Stripping topsoil and roots ahead of the foundation dig.' },
+  { id: 'n-site3', pid: 'local:bk-71171127', cat: 'site-prep', alt: 'Full crew of machines working a cleared lot in Weston', caption: 'Full fleet working a cleared lot in Weston, MA.' },
+  { id: 'n-site4', pid: 'local:bk-1a7bf682', cat: 'site-prep', alt: 'Excavator arriving on a lowboy trailer', caption: 'Excavator arriving by lowboy for a new site job.' },
+
   // Foundation Work (service: foundations)
   { id: 'p004', pid: RAW_URLS[0],  cat: 'foundation-work',       alt: 'Foundation wall forms and bracing',           caption: 'Steel wall forms in place, ready for concrete.' },
   { id: 'p003', pid: RAW_URLS[1],  cat: 'foundation-work',       alt: 'Concrete foundation walls beside a home',     caption: 'Concrete foundation walls and exterior coating.' },
@@ -247,7 +301,7 @@ export const PHOTOS = [
 
 // Photos grouped by service slug for filtered gallery
 export const SERVICE_CATEGORY_MAP = {
-  'excavation':          ['foundation-excavation', 'basement-lowering'],
+  'excavation':          ['foundation-excavation', 'test-pit', 'basement-lowering'],
   'site-preparation':    ['site-prep', 'grading', 'full-site-regrading', 'stump-removal', 'curb-installation', 'handicap-ramp', 'sod-restoration'],
   'foundations':         ['foundation-work', 'slab-work', 'footing-prep', 'adu-pour'],
   'underground-utilities': ['underground-electrical', 'domestic-fire', 'sewer-line', 'sewer-main', 'water-repair'],
@@ -259,7 +313,10 @@ export const SERVICE_CATEGORY_MAP = {
 
 // Homepage hero photos (curated selection)
 export const HERO_PHOTOS = [
+  PHOTOS.find(p => p.id === 'n-exc3'), // Weston foundation dig
+  PHOTOS.find(p => p.id === 'n-demo1'), // House demolition
   PHOTOS.find(p => p.id === 'p004'),  // Foundation wall forms
+  PHOTOS.find(p => p.id === 'n-drn5'), // Oceanfront drainage
   PHOTOS.find(p => p.id === 'p113'),  // Sewer main - round access structure
   PHOTOS.find(p => p.id === 'p107'),  // ADU wide slab view
   PHOTOS.find(p => p.id === 'p041'),  // Rock retaining wall excavator
@@ -268,3 +325,11 @@ export const HERO_PHOTOS = [
   PHOTOS.find(p => p.id === 'p123'),  // Full site regrading
   PHOTOS.find(p => p.id === 'p033'),  // Masonry retaining wall
 ].filter(Boolean);
+
+// Job site videos (public/videos), shown on service pages and the gallery
+export const VIDEOS = [
+  { id: 'v3479', src: '/videos/img_3479.mp4', poster: '/videos/img_3479.jpg', service: 'demolition', caption: 'Excavator starting a house teardown.' },
+  { id: 'v2741', src: '/videos/img_2741.mp4', poster: '/videos/img_2741.jpg', service: 'demolition', caption: 'Demolition cleanup from the operator\'s seat.' },
+  { id: 'v2748', src: '/videos/img_2748.mp4', poster: '/videos/img_2748.jpg', service: 'demolition', caption: 'Debris sorted into roll-offs after demolition.' },
+  { id: 'v2751', src: '/videos/img_2751.mp4', poster: '/videos/img_2751.jpg', service: 'site-preparation', caption: 'Walkthrough of a cleared lot ready for construction.' },
+];

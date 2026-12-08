@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PHOTOS, imgUrl, SERVICE_CATEGORY_MAP, CATEGORIES } from '../data/photos';
+import { PHOTOS, imgUrl, SERVICE_CATEGORY_MAP, CATEGORIES, VIDEOS } from '../data/photos';
+import VideoGrid from '../components/VideoGrid';
 import { SERVICES } from '../data/services';
 
 // Build service filter tabs from services + their category counts (audit fix: count from publishable photos only)
@@ -101,6 +102,7 @@ export default function GalleryPage() {
         const catIds = SERVICE_CATEGORY_MAP[activeFilter] || [];
         return PHOTOS.filter(p => catIds.includes(p.cat));
       })();
+  const filteredVideos = activeFilter === 'all' ? VIDEOS : VIDEOS.filter(v => v.service === activeFilter);
 
   return (
     <main className="page">
@@ -157,6 +159,13 @@ export default function GalleryPage() {
                   />
                 </button>
               ))}
+            </div>
+          )}
+
+          {filteredVideos.length > 0 && (
+            <div style={{ marginTop: 48 }}>
+              <h2 style={{ marginBottom: 16 }}>Job Site Videos</h2>
+              <VideoGrid videos={filteredVideos} />
             </div>
           )}
         </div>

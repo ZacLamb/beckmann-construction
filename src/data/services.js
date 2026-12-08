@@ -60,8 +60,8 @@ export const SERVICES = [
     title: 'Drainage',
     shortDesc: 'Catch basins, dry wells and site drainage solutions.',
     description: 'Surface and subsurface drainage solutions for residential and commercial properties. We install catch basins, outfall structures, dry wells and surface swales to manage stormwater and protect foundations.',
-    heroPhotoId: 'p046',
-    cardPhotoId: 'p046',
+    heroPhotoId: 'n-drn1',
+    cardPhotoId: 'n-drn4',
     faqs: [
       { q: 'What drainage work do you do?', a: 'We install catch basins, dry wells, outfall structures and surface drainage channels. We also tie drainage into existing municipal systems where permitted.' },
       { q: 'Can you fix a wet basement caused by poor drainage?', a: 'We address exterior drainage issues including French drains, foundation drainage and grading corrections that direct water away from buildings.' },
@@ -87,8 +87,8 @@ export const SERVICES = [
     title: 'Demolition',
     shortDesc: 'Residential and commercial structure removal.',
     description: 'Complete structure demolition using compact and tracked excavators. We handle residential teardowns, partial demolitions and cleared-lot preparation for new construction, including debris removal and final grade.',
-    heroPhotoId: 'p051',
-    cardPhotoId: 'p053',
+    heroPhotoId: 'n-demo1',
+    cardPhotoId: 'n-demo2',
     faqs: [
       { q: 'What demolition work do you handle?', a: 'Full residential teardowns, partial interior demolitions, garage and outbuilding removal, and cleared-lot preparation for new construction.' },
       { q: 'Do you handle the debris and disposal?', a: 'Yes. We handle debris removal and disposal as part of every demolition project. We sort material for recycling where possible.' },

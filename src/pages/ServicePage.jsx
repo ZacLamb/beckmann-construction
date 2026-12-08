@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { SERVICES } from '../data/services';
-import { PHOTOS, imgUrl, SERVICE_CATEGORY_MAP } from '../data/photos';
+import { PHOTOS, imgUrl, SERVICE_CATEGORY_MAP, VIDEOS } from '../data/photos';
+import VideoGrid from '../components/VideoGrid';
 
 function ServiceBanner({ service }) {
   // Audit fix: reset active slide + stop timer on every service change
@@ -167,6 +168,13 @@ export default function ServicePage() {
                 )}
               </div>
             </>
+          )}
+
+          {VIDEOS.some(v => v.service === service.slug) && (
+            <div style={{ marginBottom: 40 }}>
+              <h3 style={{ marginBottom: 16 }}>On the Job</h3>
+              <VideoGrid videos={VIDEOS.filter(v => v.service === service.slug)} />
+            </div>
           )}
 
           <FAQ faqs={service.faqs} />
