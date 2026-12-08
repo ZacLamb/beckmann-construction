@@ -24,10 +24,10 @@ export default function LocationsIndex() {
       <section className="section">
         <div className="container">
           {REGIONS.map(region => {
-            const regionTowns = TOWNS.filter(t => t.region === region.slug);
+            const regionTowns = TOWNS.filter(t => t.region === region.id);
             return (
-              <div key={region.slug} className="region-section">
-                <div className="region-label">{region.name}</div>
+              <div key={region.id} className="region-section">
+                <div className="region-label">{region.label}</div>
                 <div className="town-grid">
                   {regionTowns.map(town => (
                     <Link
